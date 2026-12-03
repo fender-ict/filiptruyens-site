@@ -1,13 +1,14 @@
-/* Filip Truyens, persoonlijke site. Huisstijl van AI Advisory by Fender ICT (brandbook v1), vanaf v65:
-   Diepzee #0B1F33, Baksteen #C0442F, Baksteen Licht #E2735A op donker, Nevel #EEF2F5, Leisteen #5B6B7C.
-   Manrope voor koppen en tekst, JetBrains Mono voor labels in hoofdletters.
-   (Tot v64: Instrument Sans en Inter, inkt #0E1116 en indian red #CD5C5C; v33 en v34 waren een proef met Montserrat.)
-   De namen --red, --red-text en --red-tint blijven; ze dragen nu Baksteen. */
+/* Filip Truyens, persoonlijke site. Huisstijl 4 (fender/huisstijl/), vanaf v92 (Filip, 03/12/2026):
+   wit papier, inkt #0F1720 alleen voor tekst en lijnen, oranje #E36A0A als accent, oranje-tekst #A8480A voor kleine tekst.
+   Geen donkere achtergronden: scherm en pdf zijn allebei licht.
+   Geist voor koppen en tekst, JetBrains Mono voor labels in hoofdletters.
+   (v65 tot v91: huisstijl 3, Diepzee en Baksteen met Manrope; tot v64: Instrument Sans en Inter.)
+   De namen --red, --red-text en --red-tint blijven; ze dragen nu oranje. */
 
 @font-face {
-  font-family: "Manrope";
-  src: url("fonts/Manrope-Variable-latin.woff2") format("woff2");
-  font-weight: 400 800;
+  font-family: "Geist";
+  src: url("fonts/Geist-Variable-latin.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
@@ -19,17 +20,17 @@
 
 :root {
   --bg: #FFFFFF;
-  --band: #EEF2F5;
-  --line: #DDE4EA;
-  --line-strong: #C3CDD7;
-  --ink: #0B1F33;
-  --ink-soft: #34475A;
-  --ink-mute: #5B6B7C;
-  --red: #C0442F;
-  --red-text: #C0442F;
-  --red-tint: #F8E6E2;
-  --display: "Manrope", "Segoe UI", system-ui, sans-serif;
-  --text: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --band: #F6F7F9;
+  --line: #E4E7EC;
+  --line-strong: #C9CED6;
+  --ink: #0F1720;
+  --ink-soft: #4A5463;
+  --ink-mute: #667080;
+  --red: #E36A0A;
+  --red-text: #A8480A;
+  --red-tint: #FDEEDF;
+  --display: "Geist", "Segoe UI", system-ui, sans-serif;
+  --text: "Geist", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --col-meta: 210px;   /* breed genoeg voor de langste periode op één regel, ook in het Frans (v34) */
   /* Letterschaal (Filip, 19/10/2026, vanaf v34; voor Inter vanaf v35, iets kleiner dan v32): één grootte per soort tekst.
@@ -50,36 +51,7 @@
   color-scheme: light;
 }
 
-/* Op het scherm altijd Diepzee, ook in lichte modus (Filip, 02/11/2026, vanaf v66).
-   De lichte waarden hierboven gelden alleen nog voor de pdf en de afdruk. */
-@media screen {
-  :root:not([data-theme="light"]) {
-    --bg: #0B1F33;
-    --band: #102A44;
-    --line: #23384F;
-    --line-strong: #34506B;
-    --ink: #FFFFFF;
-    --ink-soft: #C5D0DB;
-    --ink-mute: #A9B8C7;
-    --red: #E2735A;
-    --red-text: #E2735A;
-    --red-tint: #2A2630;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0B1F33;
-  --band: #102A44;
-  --line: #23384F;
-  --line-strong: #34506B;
-  --ink: #FFFFFF;
-  --ink-soft: #C5D0DB;
-  --ink-mute: #A9B8C7;
-  --red: #E2735A;
-  --red-text: #E2735A;
-  --red-tint: #2A2630;
-  color-scheme: dark;
-}
+/* Geen donker thema meer (huisstijl 4, v92): het scherm gebruikt dezelfde lichte waarden als de pdf. */
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
@@ -121,7 +93,7 @@ img { max-width: 100%; display: block; }
   padding: 8px 11px; border-radius: 999px;
 }
 .lang a:hover { color: var(--ink); }
-.lang a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.lang a[aria-current="page"] { background: var(--red-tint); color: var(--red-text); }   /* geen donker vlak (v92) */
 
 /* ---------- kop ---------- */
 .hero {
@@ -145,11 +117,11 @@ h1 {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 13px 14px; border-radius: 10px;
   font: 700 var(--fs-button)/1 var(--text); text-decoration: none;
-  background: #C0442F; color: #fff; border: 1px solid #C0442F;   /* hoofdknop in Baksteen, zoals op fenderict.be (v65) */
+  background: #E36A0A; color: #0F1720; border: 1px solid #E36A0A;   /* hoofdknop in oranje met tekst in inkt (5,4:1), huisstijl 4 (v92) */
   transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
-.btn:hover { background: #A93A27; border-color: #A93A27; color: #fff; }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn:hover { background: #A8480A; border-color: #A8480A; color: #fff; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink-mute); }
 .btn.ghost:hover { border-color: var(--ink); background: transparent; color: var(--ink); }
 .btn svg { width: 16px; height: 16px; flex: none; }
 .portrait { width: 208px; height: 208px; object-fit: cover; border-radius: 18px; filter: grayscale(1); }
@@ -380,7 +352,7 @@ table.list td.dur { white-space: nowrap; color: var(--ink-mute); }
   @page {
     size: A4;
     margin: 14mm 15mm 17mm;
-    @bottom-right { content: counter(page) " / " counter(pages); font: 500 7.5pt "Manrope", sans-serif; color: #5B6B7C; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: 500 7.5pt "Geist", sans-serif; color: #667080; }
   }
   :root {
     --col-meta: 42mm;
